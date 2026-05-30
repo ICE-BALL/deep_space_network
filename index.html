@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deep Space Network Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Earth Science II + Network Simulation</p>
+          <h1>심우주 통신 지연 및 DTN 라우팅 시뮬레이터</h1>
+        </div>
+        <div class="status-strip" aria-label="simulation summary">
+          <div>
+            <span>Day</span>
+            <strong id="currentDay">0</strong>
+          </div>
+          <div>
+            <span>Route</span>
+            <strong id="routeName">Earth -> Mars</strong>
+          </div>
+          <div>
+            <span>Blackout</span>
+            <strong id="blackoutState">No</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="scene-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Orbit Map</h2>
+              <p id="routeStatus">Direct link selected</p>
+            </div>
+            <div class="legend">
+              <span><i class="dot earth"></i>Earth</span>
+              <span><i class="dot mars"></i>Mars</span>
+              <span><i class="dot l4"></i>L4</span>
+            </div>
+          </div>
+          <canvas id="orbitCanvas" width="900" height="720"></canvas>
+        </section>
+
+        <aside class="control-panel">
+          <section class="control-group">
+            <div class="control-row">
+              <button id="prevBtn" class="icon-button" type="button" title="Previous day" aria-label="Previous day">|&lt;</button>
+              <button id="playBtn" class="primary-button" type="button" title="Play or pause" aria-label="Play or pause">&gt;</button>
+              <button id="nextBtn" class="icon-button" type="button" title="Next day" aria-label="Next day">&gt;|</button>
+              <button id="resetBtn" class="text-button" type="button">Reset</button>
+            </div>
+
+            <label class="slider-label" for="daySlider">
+              <span>Mission Day</span>
+              <output id="dayOutput" for="daySlider">0 / 780</output>
+            </label>
+            <input id="daySlider" type="range" min="0" max="780" value="0" step="1" />
+          </section>
+
+          <section class="metrics-grid" aria-label="current metrics">
+            <div class="metric">
+              <span>Latency</span>
+              <strong id="latencyValue">0.00 min</strong>
+            </div>
+            <div class="metric">
+              <span>RTT</span>
+              <strong id="rttValue">0.00 min</strong>
+            </div>
+            <div class="metric">
+              <span>TCP</span>
+              <strong id="tcpValue">0%</strong>
+            </div>
+            <div class="metric">
+              <span>DTN</span>
+              <strong id="dtnValue">100%</strong>
+            </div>
+          </section>
+
+          <section class="model-panel">
+            <h2>Model</h2>
+            <dl>
+              <div>
+                <dt>Earth orbit</dt>
+                <dd>1.00 AU</dd>
+              </div>
+              <div>
+                <dt>Mars orbit</dt>
+                <dd>1.52 AU</dd>
+              </div>
+              <div>
+                <dt>Synodic period</dt>
+                <dd>780 days</dd>
+              </div>
+              <div>
+                <dt>TCP timeout</dt>
+                <dd>RTT 10 min</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+
+        <section class="chart-panel wide">
+          <div class="panel-header">
+            <div>
+              <h2>Latency</h2>
+              <p>Direct Earth-Mars light time</p>
+            </div>
+            <span class="badge">0-780 days</span>
+          </div>
+          <canvas id="latencyCanvas" width="1100" height="320"></canvas>
+        </section>
+
+        <section class="chart-panel wide">
+          <div class="panel-header">
+            <div>
+              <h2>Protocol Reliability</h2>
+              <p>TCP collapse vs DTN relay routing</p>
+            </div>
+            <span class="badge success">DTN blackout 0 days</span>
+          </div>
+          <canvas id="successCanvas" width="1100" height="320"></canvas>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
